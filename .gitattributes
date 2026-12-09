@@ -1,0 +1,7 @@
+# Les scripts shell restent en LF : un CRLF casse le shebang sous bash.
+* text=auto
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.py text eol=lf
+*.tf text eol=lf

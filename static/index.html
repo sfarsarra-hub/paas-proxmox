@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaaS Proxmox</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">PaaS&nbsp;Lab</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Deploy in seconds.</h1>
+      <p>Import your Git repository and let our infrastructure handle the rest.</p>
+    </section>
+
+    <section class="card">
+      <form id="deployForm" novalidate>
+        <div class="field">
+          <label for="repo">Git Repository</label>
+          <input id="repo" name="repo" type="url" spellcheck="false"
+                 placeholder="https://github.com/username/repo" required>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="machineType">Infrastructure</label>
+            <select id="machineType" name="machine_type">
+              <option value="vm">Machine virtuelle</option>
+              <option value="lxc">Conteneur LXC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="framework">Framework</label>
+            <select id="framework" name="framework">
+              <option value="flask">Flask</option>
+              <option value="django">Django</option>
+              <option value="node">Node.js</option>
+              <option value="laravel">Laravel</option>
+              <option value="static">Site statique</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="branch">Branche</label>
+            <input id="branch" name="branch" type="text" value="main" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="size">Taille</label>
+            <select id="size" name="size"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="name">Nom de l'application</label>
+          <input id="name" name="name" type="text" placeholder="mon-app" spellcheck="false"
+                 pattern="[a-z][a-z0-9-]{2,23}" required>
+        </div>
+
+        <p class="error" id="formError" hidden></p>
+
+        <button class="deploy" type="submit" id="deployBtn">Déployer</button>
+      </form>
+    </section>
+
+    <section class="apps">
+      <h2>Applications</h2>
+      <div id="appsList"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="panel">
+      <header>
+        <h3 id="modalTitle">Journal</h3>
+        <button id="modalClose" type="button" aria-label="Fermer">✕</button>
+      </header>
+      <pre id="modalLog">Chargement…</pre>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

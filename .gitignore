@@ -1,0 +1,36 @@
+# Secrets : jamais dans le dépôt.
+.env
+*.pem
+*.key
+
+# État runtime du portail (journal, Terraform par déploiement, IP réservées).
+data/
+
+# Environnement Python local.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Terraform : binaires, cache de plugins et état local.
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+terraform.tfvars.json
+crash.log
+
+# Outils téléchargés par run.sh (~90 Mo) : recréés au besoin.
+tools/
+
+# Éditeurs et système.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Fichiers de travail de l'assistant.
+.cloud-attachments/
+.freebuff/
